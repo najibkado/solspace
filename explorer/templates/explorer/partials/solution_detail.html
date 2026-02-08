@@ -1,0 +1,57 @@
+{% load explorer_tags %}
+
+<div class="border-t border-gray-200 bg-gray-50 p-5">
+    <h4 class="font-semibold text-gray-800 mb-1">{{ solution.title }}</h4>
+    <p class="text-sm text-gray-600 mb-4">{{ solution.summary }}</p>
+
+    <!-- Components -->
+    <div class="mb-4">
+        <h5 class="text-sm font-semibold text-gray-700 mb-2">Components</h5>
+        <div class="space-y-2">
+            {% for component in solution.components.all %}
+            <div class="bg-white rounded border border-gray-200 p-3">
+                <div class="flex items-center justify-between">
+                    <span class="font-medium text-sm text-gray-900">{{ component.name }}</span>
+                    <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded">{{ component.service_name }}</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">{{ component.role }}</p>
+                {% if component.description %}
+                <p class="text-xs text-gray-400 mt-1">{{ component.description }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Pros & Cons -->
+    <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+            <h5 class="text-sm font-semibold text-green-700 mb-2">Pros</h5>
+            <ul class="space-y-1">
+                {% for pro in solution.pros %}
+                <li class="text-xs text-gray-600 flex items-start">
+                    <span class="text-green-500 mr-1 mt-0.5">+</span> {{ pro }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h5 class="text-sm font-semibold text-red-700 mb-2">Cons</h5>
+            <ul class="space-y-1">
+                {% for con in solution.cons %}
+                <li class="text-xs text-gray-600 flex items-start">
+                    <span class="text-red-500 mr-1 mt-0.5">-</span> {{ con }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Q&A Section -->
+    <div class="border-t border-gray-200 pt-4">
+        <h5 class="text-sm font-semibold text-gray-700 mb-2">Ask about this solution</h5>
+        <div id="qa-{{ solution.pk }}">
+            {% include "explorer/partials/qa_messages.html" %}
+        </div>
+    </div>
+</div>
